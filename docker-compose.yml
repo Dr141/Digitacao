@@ -1,0 +1,73 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: digitacao-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-digitacao}
+      POSTGRES_USER: ${POSTGRES_USER:-digitacao}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-digitacao_pwd}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-digitacao} -d ${POSTGRES_DB:-digitacao}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: digitacao-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: src/Digitacao.Api/Dockerfile
+    container_name: digitacao-api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ConnectionStrings__Postgres: "Host=postgres;Port=5432;Database=${POSTGRES_DB:-digitacao};Username=${POSTGRES_USER:-digitacao};Password=${POSTGRES_PASSWORD:-digitacao_pwd}"
+      ConnectionStrings__Redis: "redis:6379,abortConnect=false"
+      Jwt__Secret: ${JWT_SECRET:-chave-secreta-producao-digitacao-abnt2-2026-minimo-32-caracteres!}
+      Jwt__Issuer: Digitacao.Api
+      Jwt__Audience: Digitacao.Web
+      Google__ClientId: ${GOOGLE_CLIENT_ID:-}
+      Google__AllowDevLogin: ${GOOGLE_ALLOW_DEV_LOGIN:-true}
+    ports:
+      - "${API_PORT:-8080}:8080"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/health"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+
+  web:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: digitacao-web
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "${WEB_PORT:-5173}:80"
+
+volumes:
+  pgdata:
+  redisdata:

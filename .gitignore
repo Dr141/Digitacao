@@ -1,0 +1,23 @@
+# Ambiente e segredos locais
+.env
+.env.local
+.env.*.local
+
+# Dependências e build do Front-end (Node / Vite)
+frontend/node_modules/
+frontend/dist/
+frontend/*.tsbuildinfo
+npm-debug.log*
+
+# Artefatos de compilação do Back-end (.NET)
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+
+# Sistema Operacional / Editores
+.DS_Store
+Thumbs.db
+.idea/
+*.swp
