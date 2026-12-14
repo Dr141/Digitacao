@@ -37,13 +37,13 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
   const isFullCourse = summary.certificateUnlocked;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/70 backdrop-blur-xs p-3 sm:p-6 overflow-y-auto">
-      <div className="bg-white rounded-3xl shadow-2xl max-w-4xl w-full p-4 sm:p-6 relative">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/75 dark:bg-black/80 backdrop-blur-xs p-3 sm:p-6 overflow-y-auto">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl max-w-4xl w-full p-4 sm:p-6 relative">
         {/* Modal toolbar (hidden when printing) */}
-        <div className="no-print flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-slate-200">
+        <div className="no-print flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-slate-200 dark:border-slate-800">
           <div className="flex flex-wrap items-center gap-3">
             <div>
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500">
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 Nome exibido no certificado
               </label>
               <input
@@ -51,7 +51,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
                 value={customName}
                 onChange={(e) => setCustomName(e.target.value)}
                 placeholder="Digite seu nome completo para impressão..."
-                className="mt-0.5 w-64 sm:w-72 rounded-xl border border-slate-300 px-3 py-1.5 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="mt-0.5 w-64 sm:w-72 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-1.5 text-sm font-semibold text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"
               />
             </div>
 
@@ -59,9 +59,9 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
               <button
                 type="button"
                 onClick={onOpenAuth}
-                className="mt-4 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold transition cursor-pointer"
+                className="mt-4 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-50 dark:bg-amber-950/70 hover:bg-amber-100 dark:hover:bg-amber-950 text-amber-900 dark:text-amber-200 border border-amber-200 dark:border-amber-800 text-xs font-bold transition cursor-pointer"
               >
-                <UserPlus className="w-3.5 h-3.5 text-amber-600" />
+                <UserPlus className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
                 Criar conta p/ salvar
               </button>
             )}
@@ -80,18 +80,18 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
               type="button"
               onClick={onClose}
               aria-label="Fechar certificado"
-              className="p-2 rounded-xl text-slate-500 hover:bg-slate-100 hover:text-slate-800 transition cursor-pointer"
+              className="p-2 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-800 dark:hover:text-slate-200 transition cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
           </div>
         </div>
 
-        {/* Printable Certificate Frame */}
+        {/* Printable Certificate Frame (always classic ivory/paper contrast for print fidelity) */}
         <div
           id="printable-certificate-area"
           data-testid="printable-certificate"
-          className="rounded-2xl border-[6px] border-double border-amber-400 bg-gradient-to-br from-amber-50/40 via-white to-indigo-50/40 p-6 sm:p-10 text-center relative overflow-hidden"
+          className="rounded-2xl border-[6px] border-double border-amber-400 bg-gradient-to-br from-amber-50/60 via-white to-indigo-50/60 text-slate-900 p-6 sm:p-10 text-center relative overflow-hidden"
         >
           {/* Decorative Corner Accents */}
           <div className="w-16 h-16 border-t-4 border-l-4 border-indigo-600/30 absolute top-3 left-3 rounded-tl-lg" />
@@ -145,13 +145,13 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
 
           {/* Metrics Ribbon */}
           <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl mx-auto">
-            <div className="rounded-xl bg-white/90 border border-slate-200 p-3">
+            <div className="rounded-xl bg-white/95 border border-slate-200 p-3">
               <div className="text-[11px] text-slate-500 font-semibold">Níveis Concluídos</div>
               <div className="text-lg font-extrabold text-slate-900 mt-0.5">
                 {summary.completedLevelsCount} / {summary.totalLevelsCount}
               </div>
             </div>
-            <div className="rounded-xl bg-white/90 border border-amber-200 p-3">
+            <div className="rounded-xl bg-white/95 border border-amber-200 p-3">
               <div className="text-[11px] text-amber-800 font-semibold flex items-center justify-center gap-1">
                 <Star className="w-3 h-3 fill-amber-400 text-amber-500" />
                 Estrelas Ganhas
@@ -160,11 +160,11 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
                 {summary.totalStars} / {summary.maxPossibleStars}
               </div>
             </div>
-            <div className="rounded-xl bg-white/90 border border-slate-200 p-3">
+            <div className="rounded-xl bg-white/95 border border-slate-200 p-3">
               <div className="text-[11px] text-slate-500 font-semibold">Precisão Média</div>
               <div className="text-lg font-extrabold text-emerald-700 mt-0.5">{summary.averageAccuracy}%</div>
             </div>
-            <div className="rounded-xl bg-white/90 border border-slate-200 p-3">
+            <div className="rounded-xl bg-white/95 border border-slate-200 p-3">
               <div className="text-[11px] text-slate-500 font-semibold">Melhor Velocidade</div>
               <div className="text-lg font-extrabold text-indigo-700 mt-0.5">{summary.bestWpm} PPM</div>
             </div>

@@ -62,8 +62,7 @@ export const HandsPostureGuide: React.FC<HandsPostureGuideProps> = ({ instructio
           width={114}
           height={82}
           rx={38}
-          fill="#f1f5f9"
-          stroke="#cbd5e1"
+          className="fill-slate-100 dark:fill-slate-800 stroke-slate-300 dark:stroke-slate-700 transition-colors"
           strokeWidth={2.5}
         />
 
@@ -89,7 +88,7 @@ export const HandsPostureGuide: React.FC<HandsPostureGuideProps> = ({ instructio
                   height={f.height + 8}
                   rx={(f.width + 8) / 2}
                   fill={meta.hexColor}
-                  opacity={0.25}
+                  opacity={0.3}
                 />
               )}
               <rect
@@ -98,8 +97,12 @@ export const HandsPostureGuide: React.FC<HandsPostureGuideProps> = ({ instructio
                 width={f.width}
                 height={f.height}
                 rx={f.width / 2}
-                fill={isActive ? meta.hexColor : '#e2e8f0'}
-                stroke={isActive ? '#1e1b4b' : '#94a3b8'}
+                fill={isActive ? meta.hexColor : undefined}
+                className={
+                  isActive
+                    ? 'stroke-indigo-950 dark:stroke-white'
+                    : 'fill-slate-200 dark:fill-slate-700 stroke-slate-400 dark:stroke-slate-500 transition-colors'
+                }
                 strokeWidth={isActive ? 2.5 : 1.75}
               />
               {/* Fingertip home key label */}
@@ -107,7 +110,11 @@ export const HandsPostureGuide: React.FC<HandsPostureGuideProps> = ({ instructio
                 cx={cx}
                 cy={f.y + 15}
                 r={8.5}
-                fill={isActive ? '#ffffff' : '#f8fafc'}
+                className={
+                  isActive
+                    ? 'fill-white'
+                    : 'fill-slate-50 dark:fill-slate-900 transition-colors'
+                }
                 opacity={0.95}
               />
               <text
@@ -116,7 +123,11 @@ export const HandsPostureGuide: React.FC<HandsPostureGuideProps> = ({ instructio
                 textAnchor="middle"
                 fontSize="10"
                 fontWeight="700"
-                fill={isActive ? '#1e1b4b' : '#475569'}
+                className={
+                  isActive
+                    ? 'fill-indigo-950'
+                    : 'fill-slate-600 dark:fill-slate-200 transition-colors'
+                }
               >
                 {f.homeKey}
               </text>
@@ -124,26 +135,26 @@ export const HandsPostureGuide: React.FC<HandsPostureGuideProps> = ({ instructio
           );
         })}
       </svg>
-      <span className="text-xs font-semibold text-slate-600 -mt-1">{title}</span>
+      <span className="text-xs font-semibold text-slate-600 dark:text-slate-400 -mt-1">{title}</span>
     </div>
   );
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 flex flex-col justify-between h-full">
+    <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-4 sm:p-5 flex flex-col justify-between h-full transition-colors">
       <div>
         <div className="flex items-center justify-between gap-2 mb-2">
-          <div className="flex items-center gap-2 text-slate-800 font-bold text-sm">
-            <Hand className="w-4 h-4 text-indigo-600" />
+          <div className="flex items-center gap-2 text-slate-800 dark:text-slate-100 font-bold text-sm">
+            <Hand className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
             <span>Postura das Mãos</span>
           </div>
-          <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">
+          <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
             Alvo: {displayChar}
           </span>
         </div>
 
         {/* Active finger callout card */}
-        <div className="rounded-xl bg-slate-50 border border-slate-200/90 p-3 mb-3">
-          <div className="text-[11px] uppercase tracking-wider font-semibold text-slate-500">
+        <div className="rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/90 dark:border-slate-700/80 p-3 mb-3">
+          <div className="text-[11px] uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400">
             Dedo recomendado agora
           </div>
           <div className="mt-1 flex flex-wrap items-center gap-1.5">
@@ -182,7 +193,7 @@ export const HandsPostureGuide: React.FC<HandsPostureGuideProps> = ({ instructio
         {renderHandSvg('Mão Direita (J K L Ç)', RIGHT_HAND_FINGERS, 48)}
       </div>
 
-      <p className="mt-2 text-[11px] text-center text-slate-500 leading-relaxed">
+      <p className="mt-2 text-[11px] text-center text-slate-500 dark:text-slate-400 leading-relaxed">
         Após tocar uma tecla fora do centro, traga o dedo de volta para sua posição inicial (<strong>ASDF</strong> e{' '}
         <strong>JKLÇ</strong>).
       </p>

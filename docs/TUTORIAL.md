@@ -47,7 +47,13 @@ Na barra superior da lição e no cabeçalho, o aluno encontra ferramentas pensa
 | 🛡️ **Sem Pressão** | Modo de **Treino Livre** sem contagem regressiva — ideal para conhecer teclas novas sem pressa antes de jogar valendo estrelas. |
 | 📄 **Lorem Ipsum** | Alterna entre o texto educativo em português e o clássico texto *Lorem Ipsum*. |
 | 🔊 **Botão de Som** | Liga ou silencia os cliques suaves das teclas e o som de conquista ao concluir a aula. |
+| ♿ **Acessibilidade (`Alt + A`)** | Abre a **Central de Acessibilidade e Conforto Visual** com Alto Contraste Escuro/Claro (WCAG AAA), aumento de fonte (`A+`, `A++`), fonte `Lexend` para dislexia, teclado simplificado sem arco-íris (daltonismo/foco), redução de animações e leitura automática por voz. |
+| 🌙 / ☀️ **Modo Dark (Escuro)** | Alterna entre o tema claro e o tema escuro de alto conforto visual (respeitando automaticamente a preferência do sistema e salvando sua escolha). |
 | ⚠️ **Alerta de Caps Lock** | Caso você esbarre na tecla `Fixa (Caps Lock)` sem perceber, um aviso amarelo aparece na hora ensinando onde desligá-la. |
+
+![Sala de Aula em Modo Dark](./images/08-sala-de-aula-modo-dark.png)
+
+![Central de Acessibilidade e Conforto Visual](./images/09-central-de-acessibilidade.png)
 
 ---
 

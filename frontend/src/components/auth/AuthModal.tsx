@@ -64,7 +64,6 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     });
   }, [isOpen]);
 
-  // Render real Google Identity Services button whenever GOOGLE_CLIENT_ID is configured
   useEffect(() => {
     if (!isOpen || !googleClientId || !googleBtnContainerRef.current) return;
 
@@ -161,27 +160,27 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
-      <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-md w-full p-6 sm:p-7 relative">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/70 dark:bg-black/75 backdrop-blur-xs p-4">
+      <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl max-w-md w-full p-6 sm:p-7 relative">
         <button
           type="button"
           onClick={onClose}
           aria-label="Fechar janela de login"
-          className="absolute top-4 right-4 p-2 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition cursor-pointer"
+          className="absolute top-4 right-4 p-2 rounded-full text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
         >
           <X className="w-5 h-5" />
         </button>
 
         <div className="mb-5">
-          <h2 className="text-xl font-extrabold text-slate-900">Guardar meu progresso</h2>
-          <p className="text-xs sm:text-sm text-slate-600 mt-1">
+          <h2 className="text-xl font-extrabold text-slate-900 dark:text-slate-100">Guardar meu progresso</h2>
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
             Entre com sua conta do Gmail ou crie uma conta simples com e-mail e senha.
           </p>
         </div>
 
         {totalGuestStars > 0 && (
-          <div className="mb-4 flex items-center gap-2 rounded-xl bg-emerald-50 border border-emerald-200 px-3.5 py-2.5 text-xs text-emerald-900 font-medium">
-            <Sparkles className="w-4 h-4 text-emerald-600 shrink-0" />
+          <div className="mb-4 flex items-center gap-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800 px-3.5 py-2.5 text-xs text-emerald-900 dark:text-emerald-200 font-medium">
+            <Sparkles className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
             <span>
               Suas <strong>{totalGuestStars} estrela(s)</strong> conquistadas como visitante serão salvas
               automaticamente na sua conta!
@@ -189,16 +188,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           </div>
         )}
 
-        {/* Official Google Identity Services button when GOOGLE_CLIENT_ID is set */}
         {googleClientId && <div ref={googleBtnContainerRef} className="flex justify-center mb-3" />}
 
-        {/* Dev / Local Google OAuth button when GOOGLE_CLIENT_ID is not yet configured */}
         {allowDevGoogleLogin && !googleEmailPrompt && (
           <button
             type="button"
             disabled={isSubmitting}
             onClick={() => setGoogleEmailPrompt(true)}
-            className="w-full flex items-center justify-center gap-3 px-4 py-3 rounded-xl border-2 border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-800 font-bold text-sm transition cursor-pointer disabled:opacity-50"
+            className="w-full flex items-center justify-center gap-3 px-4 py-3 rounded-xl border-2 border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 font-bold text-sm transition cursor-pointer disabled:opacity-50"
           >
             <svg className="w-5 h-5" viewBox="0 0 24 24">
               <path
@@ -225,22 +222,24 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         {allowDevGoogleLogin && googleEmailPrompt && (
           <form
             onSubmit={handleGoogleDevConfirm}
-            className="rounded-2xl bg-slate-50 border border-slate-200 p-4 mb-2 space-y-3"
+            className="rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 p-4 mb-2 space-y-3"
           >
-            <div className="text-xs font-bold text-slate-700">Informe seu Gmail para autenticar na API</div>
+            <div className="text-xs font-bold text-slate-700 dark:text-slate-200">
+              Informe seu Gmail para autenticar na API
+            </div>
             <input
               type="email"
               value={googleEmail}
               onChange={(e) => setGoogleEmail(e.target.value)}
               placeholder="seuemail@gmail.com"
-              className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
               required
             />
             <div className="flex items-center justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setGoogleEmailPrompt(false)}
-                className="px-3 py-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer"
+                className="px-3 py-1.5 text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 cursor-pointer"
               >
                 Voltar
               </button>
@@ -257,13 +256,15 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         )}
 
         <div className="relative my-5 flex items-center justify-center">
-          <div className="border-t border-slate-200 w-full" />
-          <span className="bg-white px-3 text-xs text-slate-400 font-medium shrink-0">ou com e-mail e senha</span>
-          <div className="border-t border-slate-200 w-full" />
+          <div className="border-t border-slate-200 dark:border-slate-800 w-full" />
+          <span className="bg-white dark:bg-slate-900 px-3 text-xs text-slate-400 dark:text-slate-500 font-medium shrink-0">
+            ou com e-mail e senha
+          </span>
+          <div className="border-t border-slate-200 dark:border-slate-800 w-full" />
         </div>
 
         {/* Tabs */}
-        <div className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-100 mb-4">
+        <div className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 mb-4">
           <button
             type="button"
             onClick={() => {
@@ -271,7 +272,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               setTab('register');
             }}
             className={`py-2 rounded-lg text-xs font-bold transition cursor-pointer ${
-              tab === 'register' ? 'bg-white text-slate-900 shadow-2xs' : 'text-slate-600 hover:text-slate-900'
+              tab === 'register'
+                ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-slate-100 shadow-2xs'
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
             }`}
           >
             Criar Conta Nova
@@ -283,7 +286,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               setTab('login');
             }}
             className={`py-2 rounded-lg text-xs font-bold transition cursor-pointer ${
-              tab === 'login' ? 'bg-white text-slate-900 shadow-2xs' : 'text-slate-600 hover:text-slate-900'
+              tab === 'login'
+                ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-slate-100 shadow-2xs'
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
             }`}
           >
             Já Tenho Conta
@@ -293,7 +298,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         <form onSubmit={handleLocalSubmit} className="space-y-3.5">
           {tab === 'register' && (
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Seu Nome</label>
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Seu Nome</label>
               <div className="relative">
                 <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
                 <input
@@ -301,14 +306,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Ex.: Maria Silva"
-                  className="w-full rounded-xl border border-slate-300 pl-10 pr-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 pl-10 pr-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 />
               </div>
             </div>
           )}
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">Seu E-mail</label>
+            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Seu E-mail</label>
             <div className="relative">
               <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
               <input
@@ -316,13 +321,15 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="exemplo@email.com"
-                className="w-full rounded-xl border border-slate-300 pl-10 pr-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 pl-10 pr-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">Senha (mínimo 6 letras/números)</label>
+            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+              Senha (mínimo 6 letras/números)
+            </label>
             <div className="relative">
               <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
               <input
@@ -330,12 +337,12 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••"
-                className="w-full rounded-xl border border-slate-300 pl-10 pr-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 pl-10 pr-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
               />
             </div>
           </div>
 
-          {errorMsg && <p className="text-xs font-semibold text-red-600">{errorMsg}</p>}
+          {errorMsg && <p className="text-xs font-semibold text-red-600 dark:text-red-400">{errorMsg}</p>}
 
           <button
             type="submit"

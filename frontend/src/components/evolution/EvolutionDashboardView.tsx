@@ -43,17 +43,20 @@ function formatModeBadge(mode: string): { label: string; className: string } {
     case 'pressure-free':
       return {
         label: 'Sem Pressão',
-        className: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+        className:
+          'bg-emerald-50 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-200 border-emerald-200 dark:border-emerald-800',
       };
     case 'weak-keys-drill':
       return {
         label: 'Treino 30s',
-        className: 'bg-violet-50 text-violet-800 border-violet-200',
+        className:
+          'bg-violet-50 dark:bg-violet-950/70 text-violet-800 dark:text-violet-200 border-violet-200 dark:border-violet-800',
       };
     default:
       return {
         label: 'Valendo Estrelas',
-        className: 'bg-amber-50 text-amber-800 border-amber-200',
+        className:
+          'bg-amber-50 dark:bg-amber-950/70 text-amber-800 dark:text-amber-200 border-amber-200 dark:border-amber-800',
       };
   }
 }
@@ -97,11 +100,11 @@ const MiniTrendSvgChart: React.FC<{
       : '';
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 shadow-xs p-5">
+    <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs p-5 transition-colors">
       <div className="flex items-center justify-between gap-2 mb-3">
         <div>
-          <h3 className="text-sm sm:text-base font-extrabold text-slate-900">{title}</h3>
-          <p className="text-xs text-slate-500">{subtitle}</p>
+          <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-slate-100">{title}</h3>
+          <p className="text-xs text-slate-500 dark:text-slate-400">{subtitle}</p>
         </div>
         {coords.length > 0 && (
           <span
@@ -115,12 +118,11 @@ const MiniTrendSvgChart: React.FC<{
       </div>
 
       {coords.length === 0 ? (
-        <div className="h-36 rounded-xl bg-slate-50 border border-dashed border-slate-200 flex items-center justify-center text-xs text-slate-500">
+        <div className="h-36 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-dashed border-slate-200 dark:border-slate-700 flex items-center justify-center text-xs text-slate-500 dark:text-slate-400">
           Conclua sua primeira lição para visualizar o gráfico de evolução!
         </div>
       ) : (
         <svg viewBox={`0 0 ${width} ${height}`} className="w-full h-40 overflow-visible">
-          {/* Horizontal reference lines */}
           {[0, 0.5, 1].map((step) => {
             const y = padTop + step * (height - padTop - padBottom);
             const labelVal = Math.round(maxVal - step * span);
@@ -131,18 +133,18 @@ const MiniTrendSvgChart: React.FC<{
                   y1={y}
                   x2={width - padX}
                   y2={y}
-                  stroke="#e2e8f0"
+                  className="stroke-slate-200 dark:stroke-slate-800"
                   strokeDasharray="4 4"
                   strokeWidth={1}
                 />
-                <text x={4} y={y + 3} fontSize="10" fill="#94a3b8" fontWeight="600">
+                <text x={4} y={y + 3} fontSize="10" className="fill-slate-400 dark:fill-slate-500" fontWeight="600">
                   {labelVal}
                 </text>
               </g>
             );
           })}
 
-          {areaPoints && <polygon points={areaPoints} fill={fillHex} opacity={0.16} />}
+          {areaPoints && <polygon points={areaPoints} fill={fillHex} opacity={0.2} />}
 
           {coords.length > 1 && (
             <polyline
@@ -157,14 +159,21 @@ const MiniTrendSvgChart: React.FC<{
 
           {coords.map((c, idx) => (
             <g key={idx}>
-              <circle cx={c.x} cy={c.y} r={5} fill="#ffffff" stroke={strokeHex} strokeWidth={2.75} />
+              <circle
+                cx={c.x}
+                cy={c.y}
+                r={5}
+                className="fill-white dark:fill-slate-900"
+                stroke={strokeHex}
+                strokeWidth={2.75}
+              />
               <text
                 x={c.x}
                 y={c.y - 9}
                 textAnchor="middle"
                 fontSize="10"
                 fontWeight="700"
-                fill="#334155"
+                className="fill-slate-700 dark:fill-slate-200"
               >
                 {c.val}
                 {unit}
@@ -175,7 +184,7 @@ const MiniTrendSvgChart: React.FC<{
                 textAnchor="middle"
                 fontSize="10"
                 fontWeight="600"
-                fill="#64748b"
+                className="fill-slate-500 dark:fill-slate-400"
               >
                 {c.label}
               </text>
@@ -220,38 +229,38 @@ export const EvolutionDashboardView: React.FC<EvolutionDashboardViewProps> = ({
     <div className="space-y-6" data-testid="evolution-dashboard">
       {/* Top Certificate & Course Completion Banner */}
       <div
-        className={`rounded-3xl border p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5 shadow-xs ${
+        className={`rounded-3xl border p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5 shadow-xs transition-colors ${
           summary.certificateUnlocked
-            ? 'bg-gradient-to-r from-amber-50 via-white to-indigo-50 border-amber-300'
-            : 'bg-white border-slate-200'
+            ? 'bg-gradient-to-r from-amber-50 via-white to-indigo-50 dark:from-amber-950/40 dark:via-slate-900 dark:to-indigo-950/40 border-amber-300 dark:border-amber-700'
+            : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800'
         }`}
       >
         <div className="space-y-2 max-w-2xl">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-800 border border-indigo-200">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 dark:bg-indigo-950/80 text-indigo-800 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
               <TrendingUp className="w-3.5 h-3.5" />
               Painel Minha Evolução
             </span>
             {summary.certificateUnlocked ? (
-              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300">
-                <Award className="w-3.5 h-3.5 text-amber-600" />
+              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-amber-100 dark:bg-amber-950/80 text-amber-900 dark:text-amber-200 border border-amber-300 dark:border-amber-700">
+                <Award className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
                 Certificado Oficial Liberado!
               </span>
             ) : (
-              <span className="text-xs font-semibold text-slate-500">
+              <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                 Progresso da trilha: {summary.completedLevelsCount} de {summary.totalLevelsCount} níveis concluídos (
                 {completionPct}%)
               </span>
             )}
           </div>
 
-          <h1 className="text-2xl font-extrabold text-slate-900">
+          <h1 className="text-2xl font-extrabold text-slate-900 dark:text-slate-100">
             {summary.isGuest
               ? 'Sua Jornada na Digitação (Modo Visitante)'
               : `Evolução de ${summary.studentName}`}
           </h1>
 
-          <p className="text-xs sm:text-sm text-slate-600">
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
             {summary.certificateUnlocked
               ? 'Parabéns! Você concluiu todos os 9 níveis da trilha ABNT2 e já pode emitir seu Certificado Oficial de Conclusão em formato A4 / PDF.'
               : `Complete os ${
@@ -259,8 +268,7 @@ export const EvolutionDashboardView: React.FC<EvolutionDashboardViewProps> = ({
                 } níveis restantes valendo estrelas para desbloquear o Certificado Oficial de Conclusão — ou imprima agora mesmo seu Certificado Parcial de Evolução.`}
           </p>
 
-          {/* Progress Bar toward Full Certificate */}
-          <div className="w-full max-w-md h-2.5 bg-slate-100 rounded-full overflow-hidden">
+          <div className="w-full max-w-md h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
             <div
               className="h-full bg-gradient-to-r from-indigo-500 to-amber-500 rounded-full transition-all duration-500"
               style={{ width: `${Math.max(4, completionPct)}%` }}
@@ -273,9 +281,9 @@ export const EvolutionDashboardView: React.FC<EvolutionDashboardViewProps> = ({
             <button
               type="button"
               onClick={onOpenAuth}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs sm:text-sm font-bold transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/70 hover:bg-amber-100 dark:hover:bg-amber-950 text-amber-900 dark:text-amber-200 border border-amber-300 dark:border-amber-800 text-xs sm:text-sm font-bold transition cursor-pointer"
             >
-              <UserPlus className="w-4 h-4 text-amber-600" />
+              <UserPlus className="w-4 h-4 text-amber-600 dark:text-amber-400" />
               Salvar no Banco (Criar Conta)
             </button>
           )}
@@ -300,53 +308,58 @@ export const EvolutionDashboardView: React.FC<EvolutionDashboardViewProps> = ({
 
       {/* 4 Summary KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs">
-          <div className="flex items-center justify-between text-xs font-bold text-slate-500 uppercase tracking-wider">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-2xs transition-colors">
+          <div className="flex items-center justify-between text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
             <span>Estrelas Conquistadas</span>
             <Star className="w-4 h-4 text-amber-500 fill-amber-400" />
           </div>
-          <div className="mt-2 text-3xl font-extrabold text-slate-900">
+          <div className="mt-2 text-3xl font-extrabold text-slate-900 dark:text-slate-100">
             {summary.totalStars}{' '}
-            <span className="text-base font-semibold text-slate-400">/ {summary.maxPossibleStars}</span>
+            <span className="text-base font-semibold text-slate-400 dark:text-slate-500">
+              / {summary.maxPossibleStars}
+            </span>
           </div>
-          <p className="mt-1 text-xs text-amber-700 font-semibold">
+          <p className="mt-1 text-xs text-amber-700 dark:text-amber-400 font-semibold">
             {summary.excellentLevelsCount} nível(is) com nota máxima 5 ⭐ (Excelente!)
           </p>
         </div>
 
-        <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs">
-          <div className="flex items-center justify-between text-xs font-bold text-slate-500 uppercase tracking-wider">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-2xs transition-colors">
+          <div className="flex items-center justify-between text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
             <span>Velocidade (PPM)</span>
-            <Gauge className="w-4 h-4 text-indigo-600" />
+            <Gauge className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
           </div>
-          <div className="mt-2 text-3xl font-extrabold text-slate-900">
-            {summary.bestWpm} <span className="text-base font-semibold text-slate-400">PPM (recorde)</span>
+          <div className="mt-2 text-3xl font-extrabold text-slate-900 dark:text-slate-100">
+            {summary.bestWpm}{' '}
+            <span className="text-base font-semibold text-slate-400 dark:text-slate-500">PPM (recorde)</span>
           </div>
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
             Média geral: <strong>{summary.averageWpm} palavras/min</strong>
           </p>
         </div>
 
-        <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs">
-          <div className="flex items-center justify-between text-xs font-bold text-slate-500 uppercase tracking-wider">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-2xs transition-colors">
+          <div className="flex items-center justify-between text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
             <span>Precisão Média</span>
-            <Target className="w-4 h-4 text-emerald-600" />
+            <Target className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
           </div>
-          <div className="mt-2 text-3xl font-extrabold text-emerald-700">{summary.averageAccuracy}%</div>
-          <p className="mt-1 text-xs text-slate-500">
+          <div className="mt-2 text-3xl font-extrabold text-emerald-700 dark:text-emerald-400">
+            {summary.averageAccuracy}%
+          </div>
+          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
             {masteredKeysCount} teclas firmes · {attentionKeysCount} para reforçar
           </p>
         </div>
 
-        <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs">
-          <div className="flex items-center justify-between text-xs font-bold text-slate-500 uppercase tracking-wider">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-2xs transition-colors">
+          <div className="flex items-center justify-between text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
             <span>Prática Acumulada</span>
-            <Clock className="w-4 h-4 text-violet-600" />
+            <Clock className="w-4 h-4 text-violet-600 dark:text-violet-400" />
           </div>
-          <div className="mt-2 text-3xl font-extrabold text-slate-900">
+          <div className="mt-2 text-3xl font-extrabold text-slate-900 dark:text-slate-100">
             {formatPracticeTime(summary.totalPracticeSeconds)}
           </div>
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
             Em <strong>{summary.totalAttempts}</strong> lição(ões) concluída(s)
           </p>
         </div>
@@ -360,7 +373,7 @@ export const EvolutionDashboardView: React.FC<EvolutionDashboardViewProps> = ({
           unit=""
           points={trendPoints}
           valueAccessor={(p) => p.wpm}
-          strokeHex="#4f46e5"
+          strokeHex="#6366f1"
           fillHex="#6366f1"
         />
         <MiniTrendSvgChart
@@ -369,26 +382,26 @@ export const EvolutionDashboardView: React.FC<EvolutionDashboardViewProps> = ({
           unit="%"
           points={trendPoints}
           valueAccessor={(p) => Math.round(p.accuracy)}
-          strokeHex="#059669"
+          strokeHex="#10b981"
           fillHex="#10b981"
           fixedMax={100}
         />
       </div>
 
       {/* ABNT2 Keyboard Mastery Heatmap */}
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs p-5 sm:p-6 transition-colors">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div>
-            <h2 className="text-base sm:text-lg font-extrabold text-slate-900">
+            <h2 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-slate-100">
               Mapa de Calor do Seu Teclado ABNT2
             </h2>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
               Veja quais teclas seus dedos já dominam com firmeza e quais merecem um treino rápido de 30 segundos.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <div className="flex items-center gap-3 text-xs font-semibold text-slate-600">
+            <div className="flex items-center gap-3 text-xs font-semibold text-slate-600 dark:text-slate-400">
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-3 h-3 rounded bg-emerald-400 border border-emerald-600 inline-block" />
                 Dominada
@@ -402,7 +415,7 @@ export const EvolutionDashboardView: React.FC<EvolutionDashboardViewProps> = ({
                 Reforçar
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="w-3 h-3 rounded bg-white border border-slate-300 inline-block" />
+                <span className="w-3 h-3 rounded bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 inline-block" />
                 Não praticada
               </span>
             </div>
@@ -419,24 +432,27 @@ export const EvolutionDashboardView: React.FC<EvolutionDashboardViewProps> = ({
         </div>
 
         <div className="overflow-x-auto pb-1">
-          <div className="min-w-[640px] flex flex-col gap-1.5 bg-slate-100 p-3 rounded-xl border border-slate-200">
+          <div className="min-w-[640px] flex flex-col gap-1.5 bg-slate-100 dark:bg-slate-950/90 p-3 rounded-xl border border-slate-200 dark:border-slate-800">
             {ABNT2_ROWS.map((row, rowIdx) => (
               <div key={rowIdx} className="flex items-center justify-center gap-1.5">
                 {row.map((key) => {
                   const entry = heatmapLookup.get(key.id.toLowerCase());
                   const widthStyle = key.widthRem ? `${key.widthRem}rem` : '2.85rem';
 
-                  let heatClasses = 'bg-white border-slate-300 text-slate-400';
+                  let heatClasses =
+                    'bg-white dark:bg-slate-800/80 border-slate-300 dark:border-slate-700 text-slate-400 dark:text-slate-500';
                   let tooltip = 'Ainda não praticada nos níveis concluídos';
 
                   if (entry?.status === 'mastered') {
-                    heatClasses = 'bg-emerald-100 border-emerald-400 text-emerald-950 font-bold';
+                    heatClasses =
+                      'bg-emerald-100 dark:bg-emerald-950/80 border-emerald-400 dark:border-emerald-600 text-emerald-950 dark:text-emerald-200 font-bold';
                     tooltip = 'Tecla dominada com ótima precisão!';
                   } else if (entry?.status === 'attention') {
-                    heatClasses = 'bg-amber-100 border-amber-400 text-amber-950 font-bold';
+                    heatClasses =
+                      'bg-amber-100 dark:bg-amber-950/80 border-amber-400 dark:border-amber-500 text-amber-950 dark:text-amber-200 font-bold';
                     tooltip = `Atenção leve (escore de hesitação/erro: ${entry.score})`;
                   } else if (entry?.status === 'needs-practice') {
-                    heatClasses = 'bg-rose-500 border-rose-700 text-white font-bold';
+                    heatClasses = 'bg-rose-500 border-rose-700 dark:border-rose-400 text-white font-bold';
                     tooltip = `Recomendado reforçar (${entry.errors} erro(s) recentes)`;
                   }
 
@@ -458,15 +474,15 @@ export const EvolutionDashboardView: React.FC<EvolutionDashboardViewProps> = ({
       </div>
 
       {/* PostgreSQL / Redis Attempt History Table */}
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs p-5 sm:p-6 transition-colors">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div className="flex items-center gap-2">
-            <History className="w-5 h-5 text-indigo-600" />
+            <History className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
             <div>
-              <h2 className="text-base sm:text-lg font-extrabold text-slate-900">
+              <h2 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-slate-100">
                 Histórico de Aulas Concluídas
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-500 dark:text-slate-400">
                 {isLoading
                   ? 'Atualizando registros do servidor...'
                   : summary.isGuest
@@ -479,15 +495,15 @@ export const EvolutionDashboardView: React.FC<EvolutionDashboardViewProps> = ({
           <button
             type="button"
             onClick={onJumpToRoadmap}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold transition cursor-pointer"
           >
-            <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
+            <Sparkles className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
             Escolher Próximo Nível
           </button>
         </div>
 
         {recentAttempts.length === 0 ? (
-          <div className="rounded-xl bg-slate-50 border border-dashed border-slate-200 p-8 text-center text-sm text-slate-500">
+          <div className="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-dashed border-slate-200 dark:border-slate-700 p-8 text-center text-sm text-slate-500 dark:text-slate-400">
             Nenhuma tentativa concluída ainda. Vá até a <strong>Sala de Aula</strong> e complete o Nível 1 para
             inaugurar seu histórico!
           </div>
@@ -495,7 +511,7 @@ export const EvolutionDashboardView: React.FC<EvolutionDashboardViewProps> = ({
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <tr className="border-b border-slate-200 dark:border-slate-800 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   <th className="py-2.5 pr-3">Lição / Historinha</th>
                   <th className="py-2.5 px-3">Modo</th>
                   <th className="py-2.5 px-3">Resultado</th>
@@ -504,12 +520,12 @@ export const EvolutionDashboardView: React.FC<EvolutionDashboardViewProps> = ({
                   <th className="py-2.5 pl-3 text-right">Tempo</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 text-xs sm:text-sm">
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800/80 text-xs sm:text-sm">
                 {recentAttempts.map((att) => {
                   const badge = formatModeBadge(att.mode);
                   return (
-                    <tr key={att.id} className="hover:bg-slate-50/80 transition">
-                      <td className="py-3 pr-3 font-bold text-slate-900">{att.title}</td>
+                    <tr key={att.id} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition">
+                      <td className="py-3 pr-3 font-bold text-slate-900 dark:text-slate-100">{att.title}</td>
                       <td className="py-3 px-3">
                         <span
                           className={`inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${badge.className}`}
@@ -527,25 +543,29 @@ export const EvolutionDashboardView: React.FC<EvolutionDashboardViewProps> = ({
                                   className={`w-3.5 h-3.5 ${
                                     s <= att.starsEarned
                                       ? 'text-amber-400 fill-amber-400'
-                                      : 'text-slate-200 fill-slate-100'
+                                      : 'text-slate-200 fill-slate-100 dark:text-slate-700 dark:fill-slate-800'
                                   }`}
                                 />
                               ))}
                             </div>
-                            <span className="text-xs font-bold text-slate-700">{att.rating}</span>
+                            <span className="text-xs font-bold text-slate-700 dark:text-slate-300">{att.rating}</span>
                           </div>
                         ) : (
-                          <span className="text-xs font-semibold text-emerald-700">{att.rating}</span>
+                          <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+                            {att.rating}
+                          </span>
                         )}
                       </td>
-                      <td className="py-3 px-3 font-semibold text-slate-800">
+                      <td className="py-3 px-3 font-semibold text-slate-800 dark:text-slate-200">
                         {att.accuracy}%{' '}
-                        <span className="text-[11px] text-slate-400 font-normal">
+                        <span className="text-[11px] text-slate-400 dark:text-slate-500 font-normal">
                           ({att.errorCount === 0 ? '0 erros' : `${att.errorCount} erro(s)`})
                         </span>
                       </td>
-                      <td className="py-3 px-3 font-bold text-indigo-700">{att.wpm} PPM</td>
-                      <td className="py-3 pl-3 text-right text-slate-600 font-medium">{att.elapsedSeconds}s</td>
+                      <td className="py-3 px-3 font-bold text-indigo-700 dark:text-indigo-400">{att.wpm} PPM</td>
+                      <td className="py-3 pl-3 text-right text-slate-600 dark:text-slate-400 font-medium">
+                        {att.elapsedSeconds}s
+                      </td>
                     </tr>
                   );
                 })}

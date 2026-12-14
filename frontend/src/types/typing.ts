@@ -157,3 +157,15 @@ export interface EvolutionDashboardData {
   keyHeatmap: KeyHeatmapEntry[];
   recentAttempts: AttemptHistoryItem[];
 }
+
+export type ContrastMode = 'normal' | 'high-dark' | 'high-light';
+export type FontScaleMode = 'normal' | 'large' | 'xlarge';
+
+export interface AccessibilitySettings {
+  contrastMode: ContrastMode;
+  fontScale: FontScaleMode;
+  dyslexiaFont: boolean;
+  reduceMotion: boolean;
+  simplifiedKeyboardColors: boolean;
+  autoNarrate: boolean;
+}
